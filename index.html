@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Nice Guy to Natural Leader</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(227, 28, 37, 0.18) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            background: var(--red);
+            padding: 14px 32px;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-badge span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(40px, 9vw, 90px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 620px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-cue .text {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gray-dark);
+        }
+
+        .scroll-cue .line {
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--red), transparent);
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 21px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 16px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Shift Sections */
+        .shift {
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .shift-bg {
+            position: absolute;
+            top: 50px;
+            right: -10px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 320px;
+            line-height: 0.7;
+            color: var(--off-black);
+            opacity: 0.5;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .shift-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .shift-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .shift-num {
+            width: 58px;
+            height: 58px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .shift-num span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--white);
+        }
+
+        .shift-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gray);
+        }
+
+        .shift h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            letter-spacing: 1px;
+            line-height: 0.96;
+            margin-bottom: 28px;
+        }
+
+        .shift p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .shift strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .shift em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Implementation Box */
+        .implementation-box {
+            background: var(--off-black);
+            margin-top: 36px;
+            overflow: hidden;
+        }
+
+        .implementation-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            padding: 18px 26px;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .implementation-content {
+            padding: 20px 26px 26px;
+        }
+
+        .implementation-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .implementation-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .implementation-item .bullet {
+            width: 24px;
+            height: 24px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .implementation-item p {
+            font-size: 16px;
+            color: var(--off-white);
+            margin: 0;
+            padding-top: 2px;
+        }
+
+        /* Transform Box */
+        .transform-box {
+            background: rgba(227, 28, 37, 0.08);
+            border-left: 4px solid var(--red);
+            padding: 26px 28px;
+            margin-top: 24px;
+        }
+
+        .transform-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 12px;
+        }
+
+        .transform-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 85px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .cta-content p {
+            font-size: 19px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        .cta-content strong {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .shift-bg {
+                font-size: 180px;
+                top: 80px;
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+            
+            .cta-content h2 {
+                font-size: 28px;
+            }
+            
+            .cta-content p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-badge">
+            <span>LEADERSHIP FRAMEWORK</span>
+        </div>
+        <h1>FROM<br><span class="accent">"NICE GUY"<br>TO NATURAL<br>LEADER</span></h1>
+        <p class="hero-sub">Stop seeking approval and start commanding respect. Three fundamental shifts that transform people-pleasers into men who naturally lead and inspire action.</p>
+        <div class="scroll-cue">
+            <span class="text">DISCOVER</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>You're always trying to make everyone happy. You say yes when you want to say no. You avoid conflict even when you're right. You apologize for things that aren't your fault. You seek permission instead of taking decisive action. People call you "nice"—and it's not a compliment. They don't respect your opinions, they walk over your boundaries, and women see you as sweet but not sexually attractive. Why? Because nice guys aren't leaders. They're followers disguised as helpers.</p>
+            <p>This framework transforms nice guys into natural leaders through three fundamental shifts in mindset and behavior. Leadership isn't about being loud or domineering—it's about having clear direction, making decisive choices, and standing firm in your convictions regardless of pushback. When you stop seeking approval and start leading with certainty, everything changes. People respect you. Women are attracted to you. Opportunities appear because competent people want to follow someone with vision and backbone. This is how you flip the script permanently.</p>
+        </section>
+
+        <section class="shift">
+            <div class="shift-bg">01</div>
+            <div class="shift-content">
+                <div class="shift-header">
+                    <div class="shift-num"><span>01</span></div>
+                    <span class="shift-tag">SHIFT ONE</span>
+                </div>
+                <h2>FROM SEEKING CONSENSUS TO MAKING DECISIVE CALLS</h2>
+                <p>Nice guys constantly seek group consensus. "What do you guys want to do?" "Where should we eat?" "Is everyone okay with this?" They're terrified to make decisions because they might upset someone. <strong>Leaders make decisive calls based on their judgment and take responsibility for the outcome.</strong></p>
+                <p>This shift is about trusting your judgment over group approval. Leaders assess the situation, make the best decision they can, and execute without endless deliberation. <em>Not everyone will agree—and that's fine. Trying to please everyone means leading no one.</em></p>
+                <p>When you make decisions confidently without seeking permission from the group, people respect you and follow. They'd rather follow someone with conviction—even if the decision isn't perfect—than someone who can't commit to any direction because they're paralyzed by fear of disapproval.</p>
+                <div class="implementation-box">
+                    <h3>HOW TO IMPLEMENT THIS SHIFT</h3>
+                    <div class="implementation-content">
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>When planning with friends: pick the restaurant, time, and activity. State it confidently. "We're doing X at Y time."</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Stop asking "Is everyone okay with this?" Make the call and move forward. They'll speak up if they disagree.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Practice making quick decisions in low-stakes situations: what to order, which route to take, what movie to watch.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>When someone challenges your decision, don't immediately fold. "I hear you. We're still doing X." Stand firm.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Take responsibility for outcomes. If your call was wrong, own it: "My decision. I'll do better next time."</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>In work settings: propose solutions instead of just identifying problems. "Here's the issue. I think we should do X."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="transform-box">
+                    <h3>HOW THIS TRANSFORMS YOU</h3>
+                    <p>People start looking to you for direction instead of assuming you'll defer to them. You build reputation as someone who takes charge and makes things happen. Women see decisive action as attractive masculine energy. Your confidence grows through repeated proof that your judgment is trustworthy. Leadership becomes natural instead of forced.</p>
+                </div>
+            </div>
+        </shift>
+
+        <section class="shift">
+            <div class="shift-bg">02</div>
+            <div class="shift-content">
+                <div class="shift-header">
+                    <div class="shift-num"><span>02</span></div>
+                    <span class="shift-tag">SHIFT TWO</span>
+                </div>
+                <h2>FROM AVOIDING CONFLICT TO ADDRESSING IT DIRECTLY</h2>
+                <p>Nice guys avoid conflict at all costs. Someone disrespects them—they stay silent. Someone's wrong—they nod along. Someone violates boundaries—they pretend it's fine. <strong>Leaders address conflict directly and immediately because letting problems fester destroys respect and creates bigger issues later.</strong></p>
+                <p>This doesn't mean being aggressive or confrontational. It means having difficult conversations when necessary, stating your position clearly, and refusing to tolerate disrespect. <em>Conflict avoidance looks like weakness. Addressing issues calmly but firmly looks like strength.</em></p>
+                <p>When you consistently address problems instead of hoping they resolve themselves, people learn they can't walk over you. This earns respect. Women are especially drawn to men who handle conflict without emotional reactivity—it signals emotional maturity and strength.</p>
+                <div class="implementation-box">
+                    <h3>HOW TO IMPLEMENT THIS SHIFT</h3>
+                    <div class="implementation-content">
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>When someone disrespects you, address it immediately: "That's not acceptable. Don't do it again." Calm but firm.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Stop letting small violations slide hoping they'll stop. They won't. Address pattern early before it becomes normalized.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>When you disagree with someone, say so directly: "I see it differently. Here's my perspective." No apologetic hedging.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Practice delivering difficult feedback at work: "This isn't meeting expectations. Here's what needs to change."</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Don't wait for "the right time" to address issues. Do it immediately while it's relevant and actionable.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Stay calm during conflict. Lower your voice, speak slowly, maintain steady eye contact. Emotional control = power.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="transform-box">
+                    <h3>HOW THIS TRANSFORMS YOU</h3>
+                    <p>People stop testing your boundaries because you've proven you'll enforce them. Respect increases dramatically when others realize you won't tolerate disrespect. Women see emotional regulation during conflict as massively attractive—it proves you can handle pressure. Your relationships improve because issues get resolved instead of festering into resentment.</p>
+                </div>
+            </div>
+        </shift>
+
+        <section class="shift">
+            <div class="shift-bg">03</div>
+            <div class="shift-content">
+                <div class="shift-header">
+                    <div class="shift-num"><span>03</span></div>
+                    <span class="shift-tag">SHIFT THREE</span>
+                </div>
+                <h2>FROM SEEKING APPROVAL TO GRANTING IT CONDITIONALLY</h2>
+                <p>Nice guys constantly seek external validation. They need others to approve of their choices, affirm their worth, and reassure them they're good enough. <strong>Leaders operate from internal validation. They evaluate others, give approval conditionally, and make others earn their respect.</strong></p>
+                <p>This is the ultimate power flip. Instead of wondering if you're good enough for others, you assess whether they're good enough for you. <em>Your approval becomes valuable because it's not given freely. You become selective instead of desperate.</em></p>
+                <p>When you stop seeking validation and start granting it conditionally based on merit, your entire energy changes. People sense you're evaluating them—which triggers desire for your approval. Women especially are drawn to men whose validation feels earned, not freely given.</p>
+                <div class="implementation-box">
+                    <h3>HOW TO IMPLEMENT THIS SHIFT</h3>
+                    <div class="implementation-content">
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Stop fishing for compliments or seeking reassurance. Never ask "Was that okay?" or "Do you like it?"</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Compliment others only when they've earned it through genuine demonstration of quality. Make praise meaningful.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Evaluate people openly: "I'm impressed by X" or "That needs work." Give honest assessments without sugar-coating.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>When dating, assess if she meets your standards instead of worrying if you meet hers. Flip the script mentally.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Stop over-explaining your decisions to justify them to others. "This is what I'm doing" needs no defense.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Practice saying "I appreciate that" instead of "Thank you so much!" Control the value exchange through restraint.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="transform-box">
+                    <h3>HOW THIS TRANSFORMS YOU</h3>
+                    <p>Your validation becomes currency that people want to earn. Women work harder to impress you when they sense you're evaluating instead of desperately hoping they'll like you. Confidence becomes real because it's internally sourced—you know your worth independent of external feedback. People respect you more because you're not constantly seeking their approval like everyone else.</p>
+                </div>
+            </div>
+        </shift>
+
+        <div class="bottom-block">
+            <p>Three shifts that transform nice guys into natural leaders. From seeking consensus to making decisive calls—trust your judgment, take responsibility, lead with conviction. From avoiding conflict to addressing it directly—handle disrespect immediately, disagree openly, stay calm under pressure. From seeking approval to granting it conditionally—stop fishing for validation, evaluate others, make your approval valuable. Leadership isn't given. It's taken through decisiveness, boundary enforcement, and selective validation. Stop being nice. Start being respected.</p>
+        </div>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Become the Natural Leader Women Pursue?</h2>
+                <p>Check the link in my Instagram bio for my <strong>Flirt With Her 2.0</strong> course—the complete system that builds authentic leadership and magnetic masculine presence.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
